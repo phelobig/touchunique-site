@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8102e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' https: http://127.0.0.1:8102 http://localhost:8102; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="Touch Unique Studio — identité visuelle, vidéo, réseaux sociaux, print, académie et automatisation IA. Des visuels qui captent, un système qui vend.">
+  <meta property="og:title" content="Touch Unique Studio — Des visuels qui captent. Un système qui vend.">
+  <meta property="og:description" content="Studio créatif, académie et assistant IA pour transformer vos idées en marque, en vidéo et en contenus prêts à publier.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="portrait.jpg">
+  <title>Boutique & IA — Touch Unique Studio</title>
+  <link rel="icon" href="ic_launcher_192.png">
+  <link rel="stylesheet" href="styles.css?v=31">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Touch Unique Studio",
+    "description": "Studio de création graphique, vidéo, contenu, formation et automatisation IA.",
+    "telephone": "+22655041530",
+    "areaServed": "Burkina Faso",
+    "url": "https://phelobig.github.io/touchunique-site/",
+    "image": "portrait.jpg",
+    "sameAs": ["https://wa.me/22655041530"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><img src="ic_launcher_192.png" alt=""></span>
+        <span class="brand-text"><b>TOUCH UNIQUE</b><small>STUDIO · ACADÉMIE · IA</small></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#expertises">Expertises</a>
+        <a href="index.html#offres">Offres</a>
+        <a href="boutique.html" class="active">Boutique</a>
+        <a href="academie.html">Académie</a>
+        <a href="boutique.html#assistant">Assistant IA</a>
+        <a href="boutique.html#compte">Mon compte</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="sync-state" id="sync-state" role="status" aria-live="polite">Synchronisation locale prête</span>
+        <button class="icon-btn cart-btn" id="cart-open" aria-label="Ouvrir le panier">
+          <span aria-hidden="true">🛒</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20lancer%20un%20projet." target="_blank" rel="noopener">Lancer un projet</a>
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="news-ticker" aria-label="Actualités du jour">
+    <div class="news-ticker-track" id="news-ticker" aria-live="off"></div>
+  </div>
+
+  <main id="main">
+    <section class="section section-tight page-hero" id="accueil">
+      <div class="wrap">
+        <div class="eyebrow reveal">Boutique & automatisation</div>
+        <h1 class="reveal">Les outils qui font <em>avancer le travail.</em></h1>
+        <p class="lead reveal">Une sélection d’outils, de modèles et un assistant IA gratuit, connecté à Internet et sans limite d’usage.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="contact.html">Parlons projet →</a>
+          <a class="btn btn-ghost" href="index.html">← Retour au studio</a>
+        </div>
+      </div>
+    </section>
+
+<!-- OUTILS & LOGICIELS -->
+    <section class="section section-alt" id="outils">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Boutique & modèles</div>
+            <h2>Les outils qui font <em>avancer le travail.</em></h2>
+          </div>
+          <p class="lead">Logiciels, modèles et services d’automatisation à ajouter à votre sélection. Aucun paiement n’est demandé ici : la commande est préparée avec vous sur WhatsApp.</p>
+        </div>
+        <div class="tools-grid" id="tools-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+<!-- ACTUALITÉS QUOTIDIENNES -->
+    <section class="section" id="actualites">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Veille du jour</div>
+            <h2>L’info utile, <em>sans bruit.</em></h2>
+          </div>
+          <p class="lead">Une sélection quotidienne techno, design, vidéo, outils et réseaux. Choisissez les sujets qui vous concernent : le fil s’adapte à vos préférences.</p>
+        </div>
+        <div id="news-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+<!-- AI -->
+    <section class="section" id="assistant">
+      <div class="wrap ai-section reveal">
+        <div class="ai-head">
+          <div>
+            <div class="eyebrow">Automatisation intelligente</div>
+            <h2>L’assistant qui fait avancer <em>le studio.</em></h2>
+          </div>
+          <p>Pas un gadget : une couche d’orchestration visible dans l’application. Elle prépare, classe, rédige et propose. Vous gardez la décision finale.</p>
+        </div>
+        <div class="ai-modules" id="ai-modules"></div>
+        <div class="ai-foot">
+          <p><span aria-hidden="true">🔒</span> L’IA est connectée à Internet via le serveur officiel : gratuite et sans limite. Les clés API restent côté serveur et ne sont jamais exposées ici. Aucune publication n’est effectuée sans votre validation.</p>
+          <a class="btn btn-ghost" href="index.html#offres">Découvrir les offres →</a>
+        </div>
+      </div>
+    </section>
+
+<!-- COMPTE VISITEUR -->
+    <section class="section section-alt" id="compte">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Espace visiteur</div>
+            <h2>Un compte pour <em>garder le fil.</em></h2>
+          </div>
+          <p class="lead">Créez un compte local sécurisé pour retrouver vos préférences sur cet appareil. L’accès à l’IA est gratuit et illimité, avec ou sans compte.</p>
+        </div>
+        <div class="account-card reveal" id="account-box"></div>
+        <details class="connection-details reveal">
+          <summary>Connexions IA & réseaux (serveur sécurisé)</summary>
+          <div id="connection-box"></div>
+          <p class="subtle small">Les clés API et les tokens sociaux restent sur votre serveur : elles ne sont jamais placées dans cette page. <a href="https://github.com/phelobig/touchunique-site" target="_blank" rel="noopener">Documentation du serveur</a></p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><img src="ic_launcher_192.png" alt=""></span>
+          <span class="brand-text"><b>TOUCH UNIQUE</b><small>STUDIO · ACADÉMIE · IA</small></span>
+        </a>
+        <p>Des visuels qui captent. Un système qui vend.</p>
+      </div>
+      <div>
+        <b>Navigation</b>
+        <a href="index.html">Accueil</a><a href="index.html#offres">Offres</a><a href="boutique.html">Boutique</a><a href="academie.html">Académie</a><a href="boutique.html#assistant">Assistant IA</a><a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <b>Contact</b>
+        <a href="https://wa.me/22655041530" target="_blank" rel="noopener">WhatsApp · +226 55 04 15 30</a>
+        <span>Ouagadougou, Burkina Faso</span>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> Touch Unique Studio.</span><span>Conçu avec mouvement, clarté et intention.</span></div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer" aria-labelledby="cart-title" inert>
+    <div class="drawer-head">
+      <div><div class="eyebrow">Votre sélection</div><h3 id="cart-title">Panier</h3></div>
+      <button class="icon-btn" id="cart-close" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty">Votre panier est vide. Choisissez une offre qui vous ressemble.</div>
+    </div>
+    <div class="drawer-foot" id="cart-foot" hidden>
+      <div class="cart-total"><span>Total estimé</span><b id="cart-total">0 FCFA</b></div>
+      <div class="cart-fields">
+        <label>Votre nom <input id="cart-name" autocomplete="name" placeholder="Nom et prénom"></label>
+        <label>Téléphone WhatsApp <input id="cart-phone" inputmode="tel" autocomplete="tel" placeholder="+226 00 00 00 00"></label>
+      </div>
+      <button class="btn btn-primary btn-block" id="cart-checkout">Envoyer ma commande →</button>
+      <p class="cart-note">La commande est transmise à l’application et préparée dans WhatsApp. Aucun paiement n’est demandé ici.</p>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+
+  <!-- MODAL / LIGHTBOX / TOAST -->
+  <div class="modal-root" id="modal-root" hidden></div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer">✕</button>
+    <figure><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+  </div>
+  <div class="video-modal" id="video-modal" hidden>
+    <div class="video-modal-box" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="video-modal-head">
+        <b id="video-modal-title">Touch Unique Studio</b>
+        <button class="video-modal-close" id="video-modal-close" type="button" aria-label="Fermer la vidéo">✕</button>
+      </div>
+      <video id="video-modal-player" controls playsinline preload="metadata"></video>
+      <div class="video-modal-foot">
+        <span>Film motion design · voix off · effets sonores</span>
+        <a href="https://wa.me/22655041530" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ASSISTANT PUBLIC -->
+  <button class="site-ai-fab" id="site-ai-fab" aria-label="Ouvrir l’assistant IA" aria-expanded="false">✺</button>
+  <aside class="site-ai-panel" id="site-ai-panel" aria-label="Assistant Touch Unique" inert>
+    <div class="site-ai-head">
+      <div><b>Assistant Touch Unique</b><small id="site-ai-mode">IA locale · connexion en cours</small></div>
+      <button class="icon-btn" id="site-ai-close" aria-label="Fermer l’assistant">✕</button>
+    </div>
+    <div class="site-ai-messages" id="site-ai-messages" role="log" aria-live="polite"></div>
+    <div class="site-ai-suggestions" id="site-ai-suggestions"></div>
+    <form class="site-ai-form" id="site-ai-form">
+      <input id="site-ai-text" placeholder="Chercher un service, un outil, une idée…" autocomplete="off">
+      <button class="btn btn-primary btn-sm" type="submit">Envoyer</button>
+    </form>
+  </aside>
+
+  <!-- MESSAGERIE CLIENTS → APPLICATION -->
+  <button class="site-msg-fab" id="site-msg-fab" aria-label="Ouvrir la messagerie Touch Unique" aria-expanded="false">✉</button>
+  <aside class="site-msg-panel" id="site-msg-panel" aria-label="Messagerie Touch Unique" inert>
+    <div class="site-ai-head">
+      <div><b>Messagerie Touch Unique</b><small id="site-msg-mode">Connexion au serveur…</small></div>
+      <button class="icon-btn" id="site-msg-close" aria-label="Fermer la messagerie">✕</button>
+    </div>
+    <div class="site-msg-status" id="site-msg-status" hidden></div>
+    <details class="site-msg-identity">
+      <summary>Vos coordonnées (facultatif)</summary>
+      <label class="field"><span>Nom</span><input id="site-msg-name" autocomplete="name" placeholder="Votre nom"></label>
+      <label class="field"><span>Téléphone WhatsApp</span><input id="site-msg-phone" autocomplete="tel" placeholder="+226 …"></label>
+      <label class="field"><span>E-mail</span><input id="site-msg-email" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+    </details>
+    <div class="site-msg-perms">
+      <button class="btn btn-ghost btn-sm" type="button" data-msg-perm="camera">Autoriser la caméra</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-msg-perm="micro">Autoriser le micro</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="site-msg-push">Activer les notifications</button>
+    </div>
+    <div class="site-msg-list" id="site-msg-list" role="log" aria-live="polite"></div>
+    <form class="site-msg-form" id="site-msg-form">
+      <textarea id="site-msg-text" rows="2" placeholder="Écrivez votre message…"></textarea>
+      <div class="site-msg-actions">
+        <label class="btn btn-ghost btn-sm" title="Importer un fichier">📎
+          <input id="site-msg-file" type="file" accept="image/*,audio/*,application/pdf,.doc,.docx,.txt" hidden>
+        </label>
+        <label class="btn btn-ghost btn-sm" title="Prendre une photo">📷
+          <input id="site-msg-camera" type="file" accept="image/*" capture="environment" hidden>
+        </label>
+        <button class="btn btn-ghost btn-sm" type="button" id="site-msg-record">● Enregistrer</button>
+        <button class="btn btn-primary btn-sm" type="submit">Envoyer</button>
+      </div>
+    </form>
+  </aside>
+
+  <a class="mobile-cta" href="contact.html">Parlons projet →</a>
+
+  <script src="sync.js?v=31"></script>
+  <script src="data.js?v=31"></script>
+  <script src="tus-secure.js?v=31"></script>
+  <script src="tus-cloud.js?v=31"></script>
+  <script src="tus-catalog.js?v=31"></script>
+  <script src="site.js?v=31"></script>
+  <script src="tus-language.js?v=31"></script>
+  <script src="tus-ai.js?v=31"></script>
+  <script src="tus-accounts.js?v=31"></script>
+  <script src="news.js?v=31"></script>
+  <script src="extras.js?v=31"></script>
+  <script src="tus-messages.js?v=31"></script>
+  <script src="tus-visits.js?v=31"></script>
+  <script src="messages.js?v=31"></script>
+</body>
+</html>

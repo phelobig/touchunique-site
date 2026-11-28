@@ -18,6 +18,7 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var on = function (s, type, fn) { var el = $(s); if (el) el.addEventListener(type, fn); };
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -692,36 +693,36 @@
   }
 
   function bindEvents() {
-    $('#offer-search').addEventListener('input', function (e) { state.query = e.target.value; renderOffers(); });
-    $('#offer-sort').addEventListener('change', function (e) { state.sort = e.target.value; renderOffers(); });
-    $('#offer-filters').addEventListener('click', function (e) {
+    on('#offer-search', 'input', function (e) { state.query = e.target.value; renderOffers(); });
+    on('#offer-sort', 'change', function (e) { state.sort = e.target.value; renderOffers(); });
+    on('#offer-filters', 'click', function (e) {
       var b = e.target.closest('[data-cat]'); if (!b) return;
       state.category = b.dataset.cat;
       $$('#offer-filters .pill').forEach(function (p) { p.setAttribute('aria-pressed', String(p === b)); });
       renderOffers();
     });
-    $('#offer-grid').addEventListener('click', function (e) {
+    on('#offer-grid', 'click', function (e) {
       var add = e.target.closest('[data-add]'); if (add) return addToCart(add.dataset.add);
       var det = e.target.closest('[data-detail]'); if (det) openModal(det.dataset.detail);
     });
-    $('#portfolio-filters').addEventListener('click', function (e) {
+    on('#portfolio-filters', 'click', function (e) {
       var b = e.target.closest('[data-port]'); if (!b) return;
       state.portfolioCategory = b.dataset.port;
       $$('#portfolio-filters .pill').forEach(function (p) { p.setAttribute('aria-pressed', String(p === b)); });
       renderPortfolio();
     });
-    $('#portfolio-grid').addEventListener('click', function (e) {
+    on('#portfolio-grid', 'click', function (e) {
       var card = e.target.closest('[data-port-item]');
       if (card) openLightbox(card.dataset.img, card.dataset.portItem + ' — ' + card.dataset.desc);
     });
-    $('#cart-open').addEventListener('click', openCart);
-    $('#cart-close').addEventListener('click', closeCart);
-    $('#cart-backdrop').addEventListener('click', closeCart);
-    $('#cart-items').addEventListener('click', function (e) {
+    on('#cart-open', 'click', openCart);
+    on('#cart-close', 'click', closeCart);
+    on('#cart-backdrop', 'click', closeCart);
+    on('#cart-items', 'click', function (e) {
       var b = e.target.closest('[data-qty]'); if (b) changeQty(b.dataset.id, Number(b.dataset.qty));
     });
-    $('#cart-checkout').addEventListener('click', checkout);
-    $('#modal-root').addEventListener('click', function (e) {
+    on('#cart-checkout', 'click', checkout);
+    on('#modal-root', 'click', function (e) {
       if (e.target === e.currentTarget || e.target.closest('[data-modal-close]')) return closeModal();
       var thumb = e.target.closest('[data-gallery]');
       if (thumb) {
@@ -733,22 +734,22 @@
       var a = e.target.closest('[data-modal-add]');
       if (a) { addToCart(a.dataset.modalAdd); closeModal(); openCart(); }
     });
-    $('#lightbox-close').addEventListener('click', closeLightbox);
-    $('#lightbox').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeLightbox(); });
+    on('#lightbox-close', 'click', closeLightbox);
+    on('#lightbox', 'click', function (e) { if (e.target === e.currentTarget) closeLightbox(); });
     if ($('#video-modal-close')) $('#video-modal-close').addEventListener('click', closeVideo);
     if ($('#video-modal')) $('#video-modal').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeVideo(); });
     document.addEventListener('click', function (e) {
       var v = e.target.closest('[data-video]');
       if (v) { e.preventDefault(); openVideo(v.dataset.video); }
     });
-    $('#faq-list').addEventListener('click', function (e) {
+    on('#faq-list', 'click', function (e) {
       var q = e.target.closest('.faq-q'); if (!q) return;
       var item = q.closest('.faq-item');
       var open = item.classList.toggle('open');
       q.setAttribute('aria-expanded', String(open));
     });
-    $('#contact-form').addEventListener('submit', submitContact);
-    $('#menu-btn').addEventListener('click', function () {
+    on('#contact-form', 'submit', submitContact);
+    on('#menu-btn', 'click', function () {
       var nav = $('#main-nav');
       setMobileNav(!nav.classList.contains('open'));
     });
