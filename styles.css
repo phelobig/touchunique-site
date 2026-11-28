@@ -953,3 +953,110 @@ button { cursor: pointer; }
 .page-hero h1 em { font-style: normal; color: var(--red); }
 .page-hero .lead { max-width: 70ch; margin-top: 10px; }
 @media (max-width: 620px) { .page-hero { padding-top: 32px; } .page-hero h1 { font-size: clamp(1.9rem, 8vw, 2.5rem); } }
+
+/* Générateur de devis et facture proforma */
+.devis-wrap { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 28px; align-items: start; }
+.devis-intro { position: sticky; top: 92px; }
+.devis-intro h2 { margin: 12px 0 10px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.08; }
+.devis-intro h2 em, .devis-panel h4 em { color: var(--red); font-style: normal; }
+.devis-intro .lead { margin-bottom: 18px; }
+.devis-note { margin: 18px 0; padding: 14px 16px; border-left: 3px solid var(--red); border-radius: 0 12px 12px 0;
+  background: var(--panel); box-shadow: 0 10px 26px rgba(120,20,35,.06); }
+.devis-note b { display: block; color: var(--red); font-size: .82rem; margin-bottom: 5px; }
+.devis-note p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--muted); }
+.devis-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px;
+  box-shadow: 0 18px 50px rgba(120,20,35,.09); }
+.devis-step { display: flex; align-items: center; gap: 9px; margin: 4px 0 12px; padding-top: 12px;
+  border-top: 1px solid var(--line); font-weight: 800; font-size: .84rem; color: #5c0a17; }
+.devis-step:first-child { border-top: 0; padding-top: 0; }
+.devis-step b { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--red); color: #fff; font-size: .72rem; }
+.devis-form .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.devis-form label, .devis-form .form-row label { display: grid; gap: 5px; margin-bottom: 10px; font-size: .78rem; font-weight: 700; color: #4b5058; }
+.devis-form input, .devis-form select, .devis-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 10px; font: inherit; font-size: .84rem; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.devis-form input:focus, .devis-form select:focus, .devis-form textarea:focus { outline: none; border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(212,20,47,.12); }
+.devis-form textarea { resize: vertical; min-height: 68px; }
+.devis-prestations { max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px; background: #fff; margin-bottom: 12px; }
+.devis-group h4 { margin: 6px 4px 8px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--red); }
+.devis-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.devis-option { display: flex !important; align-items: center; gap: 8px; margin: 0 !important; padding: 8px 9px;
+  border: 1px solid var(--line); border-radius: 10px; cursor: pointer; transition: border-color .2s, background .2s; }
+.devis-option:hover { border-color: rgba(212,20,47,.45); background: #fff7f8; }
+.devis-option:has(input:checked) { border-color: var(--red); background: #fff4f6; }
+.devis-option input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 16px; accent-color: var(--red); margin: 0; }
+.devis-option .d-opt-body { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.devis-option b { font-size: .76rem; line-height: 1.2; color: var(--ink); }
+.devis-option small { font-size: .66rem; color: var(--muted); }
+.devis-option .d-qty { width: 48px !important; flex: 0 0 48px; padding: 5px !important; text-align: center; font-size: .76rem !important; }
+.devis-error { margin: 6px 0; padding: 8px 10px; border-radius: 9px; background: #fff2f4; color: #9c0f26;
+  border: 1px solid #f3c3cc; font-size: .78rem; font-weight: 700; }
+.devis-summary { margin: 14px 0; padding: 14px; border-radius: 14px; background: #1b1013; color: #fff; }
+.devis-summary-head { display: flex; justify-content: space-between; font-size: .78rem; color: #e8ccd1; margin-bottom: 8px; }
+.devis-summary-head b { color: #fff; }
+.devis-lines { list-style: none; margin: 0 0 10px; padding: 0; max-height: 180px; overflow: auto; }
+.devis-lines li { display: flex; gap: 10px; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.09); font-size: .78rem; }
+.devis-lines li span { display: grid; gap: 2px; }
+.devis-lines li small { color: #c8aeb3; font-size: .66rem; }
+.devis-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px;
+  border-top: 2px solid var(--red); }
+.devis-total span { display: grid; gap: 2px; font-weight: 700; font-size: .82rem; }
+.devis-total small { color: #c8aeb3; font-size: .66rem; font-weight: 400; }
+.devis-total b { color: #fff; font-size: 1.08rem; }
+.devis-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.devis-actions .btn { justify-content: center; text-align: center; padding: 10px 8px; font-size: .78rem; }
+
+@media (max-width: 900px) {
+  .devis-wrap { grid-template-columns: 1fr; }
+  .devis-intro { position: static; }
+}
+@media (max-width: 640px) {
+  .devis-panel { padding: 14px; }
+  .devis-form .form-row, .devis-options, .devis-actions { grid-template-columns: 1fr; }
+  .devis-prestations { max-height: 320px; }
+}
+
+/* Coffre numérique — fichiers chiffrés et codes uniques */
+.coffre-wrap { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 28px; align-items: start; }
+.coffre-intro { position: sticky; top: 92px; }
+.coffre-intro h2 { margin: 12px 0 10px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.08; }
+.coffre-intro h2 em { color: var(--red); font-style: normal; }
+.coffre-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px;
+  box-shadow: 0 18px 50px rgba(120,20,35,.09); }
+.coffre-form label, .coffre-form .form-row label { display: grid; gap: 5px; margin-bottom: 10px; font-size: .78rem;
+  font-weight: 700; color: #4b5058; }
+.coffre-form input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+  font: inherit; font-size: .84rem; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.coffre-form input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(212,20,47,.12); }
+.coffre-form input[type="file"] { padding: 8px; font-size: .76rem; }
+.coffre-form .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.studio-step { margin-top: 22px; }
+.vault-error { margin: 6px 0; padding: 8px 10px; border-radius: 9px; background: #fff2f4; color: #9c0f26;
+  border: 1px solid #f3c3cc; font-size: .78rem; font-weight: 700; }
+.vault-found { margin: 12px 0 8px; padding: 12px 14px; border-radius: 12px; background: #eefaf1;
+  border: 1px solid #bfe6cc; display: grid; gap: 3px; }
+.vault-found b { color: #14663a; font-size: .9rem; }
+.vault-found small { color: #3f6e54; font-size: .72rem; }
+.vault-download { width: 100%; justify-content: center; text-align: center; }
+.vault-lock { padding: 12px; border-radius: 12px; border: 1px dashed var(--line); background: #fff; }
+.vault-items { display: grid; gap: 10px; margin-top: 12px; }
+.vault-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.vault-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.vault-item-head b { color: #5c0a17; font-size: .86rem; }
+.vault-item .badge { font-size: .66rem; padding: 3px 7px; border-radius: 999px; background: #fbe9ec; color: #a01027; font-weight: 800; }
+.vault-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.vault-item-actions button { border: 1px solid var(--line); border-radius: 8px; background: #fff7f8; color: #8f0f24;
+  padding: 6px 9px; font: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s; }
+.vault-item-actions button:hover { background: #fde6ea; border-color: var(--red); }
+.vault-last { margin: 8px 0 0; color: #14663a; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .coffre-wrap { grid-template-columns: 1fr; }
+  .coffre-intro { position: static; }
+}
+@media (max-width: 640px) {
+  .coffre-panel { padding: 14px; }
+  .coffre-form .form-row { grid-template-columns: 1fr; }
+}

@@ -10,9 +10,9 @@
   <meta property="og:description" content="Devis gratuit et sans engagement. WhatsApp : +226 55 04 15 30.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="portrait.jpg">
-  <title>Contact — Touch Unique Studio</title>
+  <title>Contact & devis — Touch Unique Studio</title>
   <link rel="icon" href="ic_launcher_192.png">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=33">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +47,7 @@
         <a href="boutique.html">Boutique</a>
         <a href="academie.html">Académie</a>
         <a href="boutique.html#assistant">Assistant IA</a>
+        <a href="boutique.html#coffre">Coffre numérique</a>
         <a href="boutique.html#compte">Mon compte</a>
         <a href="contact.html" class="active">Contact</a>
       </nav>
@@ -75,8 +76,104 @@
         <h1 class="reveal">Une idée en tête ? <em>Transformons-la.</em></h1>
         <p class="lead reveal">Décrivez votre besoin en une minute : vous recevez une réponse claire, une offre adaptée et un premier plan d’action.</p>
         <div class="hero-cta reveal">
-          <a class="btn btn-primary" href="contact.html">Parlons projet →</a>
+          <a class="btn btn-primary" href="contact.html#devis">Générer mon devis →</a>
           <a class="btn btn-ghost" href="index.html">← Retour au studio</a>
+        </div>
+      </div>
+    </section>
+
+<!-- DEVIS -->
+    <section class="section section-alt" id="devis">
+      <div class="wrap devis-wrap">
+        <div class="devis-intro reveal">
+          <div class="eyebrow">Devis gratuit · en 2 minutes</div>
+          <h2>Votre projet, <em>chiffré clairement.</em></h2>
+          <p class="lead">Décrivez votre besoin, choisissez vos prestations et téléchargez aussitôt un devis et une facture proforma en PDF. Aucun paiement en ligne : les montants sont indicatifs et validés avec vous ensuite.</p>
+          <ul class="contact-points">
+            <li><span>✓</span> Prix réels du catalogue, sans estimation cachée</li>
+            <li><span>✓</span> Deux PDF téléchargeables immédiatement</li>
+            <li><span>✓</span> Demande transmise à l’application et sur WhatsApp</li>
+          </ul>
+          <div class="devis-note">
+            <b>Comment ça marche ?</b>
+            <p>Remplissez le formulaire, cochez les prestations souhaitées, puis cliquez sur « Télécharger le devis ». Le document est généré dans votre navigateur : rien n’est envoyé à un tiers, aucun compte n’est nécessaire.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20j%27ai%20besoin%20d%27aide%20pour%20mon%20devis." target="_blank" rel="noopener">Une question ? Écrivez-nous →</a>
+          <p class="contact-phone">+226 55 04 15 30 · Burkina Faso</p>
+        </div>
+
+        <div class="devis-panel reveal">
+          <form class="devis-form" id="devis-form" novalidate>
+            <div class="devis-step"><b>1</b><span>Vos coordonnées</span></div>
+            <div class="form-row">
+              <label>Nom et prénom <input id="d-name" name="name" required autocomplete="name" placeholder="Votre nom"></label>
+              <label>Entreprise (facultatif) <input id="d-company" name="company" autocomplete="organization" placeholder="Nom de la structure"></label>
+            </div>
+            <div class="form-row">
+              <label>Téléphone WhatsApp <input id="d-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+226 00 00 00 00"></label>
+              <label>E-mail (facultatif) <input id="d-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+            </div>
+
+            <div class="devis-step"><b>2</b><span>Votre projet en clair</span></div>
+            <div class="form-row">
+              <label>Objet du projet <input id="d-title" name="title" required placeholder="Ex. : identité visuelle pour mon restaurant"></label>
+              <label>Type de projet
+                <select id="d-type" name="type">
+                  <option>Identité & branding</option>
+                  <option>Conception graphique</option>
+                  <option>Vidéo & motion</option>
+                  <option>Contenus réseaux</option>
+                  <option>Imprimerie & papeterie</option>
+                  <option>Formation Académie</option>
+                  <option>Technologie & IA</option>
+                  <option>Pack promos</option>
+                  <option>Boutique & modèles</option>
+                  <option>Autre projet</option>
+                </select>
+              </label>
+            </div>
+            <label>Objectif principal <input id="d-goal" name="goal" placeholder="Ex. : vendre davantage, être reconnu, former mon équipe…"></label>
+            <label>Qui est concerné ? <input id="d-target" name="target" placeholder="Ex. : clients de Ouagadougou, jeunes de 18-30 ans…"></label>
+            <label>Détails du projet <textarea id="d-desc" name="desc" rows="3" placeholder="Formats souhaités, nombre de livrables, contraintes, idées d’exemple…"></textarea></label>
+            <div class="form-row">
+              <label>Délai souhaité
+                <select id="d-deadline" name="deadline">
+                  <option>À convenir</option>
+                  <option>Le plus tôt possible</option>
+                  <option>48 heures</option>
+                  <option>1 semaine</option>
+                  <option>2 à 4 semaines</option>
+                  <option>Plus d’un mois</option>
+                </select>
+              </label>
+              <label>Niveau de finition
+                <select id="d-level" name="level">
+                  <option value="essentiel">Essentiel · prix catalogue</option>
+                  <option value="confort">Confort · +25 %</option>
+                  <option value="premium">Premium · +50 %</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="devis-step"><b>3</b><span>Les prestations souhaitées</span></div>
+            <p class="form-hint">Cochez une ou plusieurs prestations. Les prix affichés proviennent du catalogue officiel et sont repris tels quels dans le PDF.</p>
+            <div class="devis-prestations" id="devis-prestations"></div>
+            <div class="form-row">
+              <label>Autre prestation (facultatif) <input id="d-custom" placeholder="Ex. : shooting photo sur site"></label>
+              <label>Montant indicatif (FCFA) <input id="d-custom-price" type="number" min="0" step="1000" placeholder="0"></label>
+            </div>
+            <label>Notes ou précisions (facultatif) <textarea id="d-notes" rows="2" placeholder="Contraintes de marque, éléments à fournir, budget global…"></textarea></label>
+            <p class="devis-error" id="devis-error" role="alert" hidden></p>
+          </form>
+
+          <aside class="devis-summary" id="devis-summary" aria-live="polite"></aside>
+
+          <div class="devis-actions">
+            <button class="btn btn-primary" type="button" id="devis-pdf">Télécharger le devis (PDF) ↓</button>
+            <button class="btn btn-ghost" type="button" id="proforma-pdf">Facture proforma (PDF) ↓</button>
+            <button class="btn btn-ghost" type="button" id="devis-whatsapp">Recevoir sur WhatsApp →</button>
+          </div>
+          <p class="form-hint">PDF générés localement · aucun paiement en ligne · montants confirmés par écrit avant toute transaction.</p>
         </div>
       </div>
     </section>
@@ -153,7 +250,7 @@
       </div>
       <div>
         <b>Navigation</b>
-        <a href="index.html">Accueil</a><a href="index.html#offres">Offres</a><a href="boutique.html">Boutique</a><a href="academie.html">Académie</a><a href="boutique.html#assistant">Assistant IA</a><a href="contact.html">Contact</a>
+        <a href="index.html">Accueil</a><a href="index.html#offres">Offres</a><a href="boutique.html">Boutique</a><a href="academie.html">Académie</a><a href="contact.html#devis">Devis gratuit</a><a href="boutique.html#coffre">Coffre numérique</a><a href="boutique.html#assistant">Assistant IA</a><a href="contact.html">Contact</a>
       </div>
       <div>
         <b>Contact</b>
@@ -268,19 +365,21 @@
 
   <a class="mobile-cta" href="contact.html">Parlons projet →</a>
 
-  <script src="sync.js?v=32"></script>
-  <script src="data.js?v=32"></script>
-  <script src="tus-secure.js?v=32"></script>
-  <script src="tus-cloud.js?v=32"></script>
-  <script src="tus-catalog.js?v=32"></script>
-  <script src="site.js?v=32"></script>
-  <script src="tus-language.js?v=32"></script>
-  <script src="tus-ai.js?v=32"></script>
-  <script src="tus-accounts.js?v=32"></script>
-  <script src="news.js?v=32"></script>
-  <script src="extras.js?v=32"></script>
-  <script src="tus-messages.js?v=32"></script>
-  <script src="tus-visits.js?v=32"></script>
-  <script src="messages.js?v=32"></script>
+  <script src="sync.js?v=33"></script>
+  <script src="data.js?v=33"></script>
+  <script src="tus-secure.js?v=33"></script>
+  <script src="tus-cloud.js?v=33"></script>
+  <script src="tus-catalog.js?v=33"></script>
+  <script src="site.js?v=33"></script>
+  <script src="devis.js?v=33"></script>
+  <script src="coffre.js?v=33"></script>
+  <script src="tus-language.js?v=33"></script>
+  <script src="tus-ai.js?v=33"></script>
+  <script src="tus-accounts.js?v=33"></script>
+  <script src="news.js?v=33"></script>
+  <script src="extras.js?v=33"></script>
+  <script src="tus-messages.js?v=33"></script>
+  <script src="tus-visits.js?v=33"></script>
+  <script src="messages.js?v=33"></script>
 </body>
 </html>
