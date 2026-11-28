@@ -15,6 +15,7 @@
   var WA_DEFAULT = 'https://wa.me/22655041530';
   var state = { category: 'all', query: '', sort: 'popular', portfolioCategory: 'all' };
   var toastTimer = null;
+  var videoSeq = [], videoIndex = -1, videoOrigin = null;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -333,27 +334,36 @@
     if (!root) return;
     root.innerHTML = ((CONTENT.academy || {}).modules || []).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('');
   }
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function videoCard(t, i, verb) {
+    var level = t.level || 'Vidéo';
+    var duration = t.duration || '';
+    var detail = t.short || (duration ? duration + ' · ' + level : level);
+    return '<article class="video-card reveal" style="--d:' + Math.min(i * 60, 480) + 'ms">' +
+      '<button class="thumb" type="button" data-video="' + esc(t.id) + '" data-preview="' + esc(t.video || '') + '" aria-label="Voir ' + esc(verb || 'la vidéo') + ' : ' + esc(t.name) + '">' +
+      '<img src="' + esc(t.poster || '') + '" alt="" loading="lazy" decoding="async">' +
+      '<span class="vc-shade" aria-hidden="true"></span>' +
+      '<span class="vc-open" aria-hidden="true">Voir la vidéo →</span>' +
+      '<span class="vc-play" aria-hidden="true"><span>▶</span></span>' +
+      '<span class="vc-meta"><span class="vc-tag">' + esc(level) + '</span>' +
+      (duration ? '<span class="vc-dur">' + esc(duration) + '</span>' : '') + '</span></button>' +
+      '<div class="video-card-body"><b>' + esc(t.name) + '</b><small>' + esc(detail) + '</small></div></article>';
+  }
   function renderFeaturedVideos() {
     var root = $('#featured-videos');
     if (!root) return;
-    var list = CONTENT.films || [];
-    root.innerHTML = list.map(function (t) {
-      return '<article class="video-card reveal">' +
-        '<button class="thumb" type="button" data-video="' + esc(t.id) + '" aria-label="Voir la vidéo : ' + esc(t.name) + '">' +
-        '<img src="' + esc(t.poster || '') + '" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"><span>▶</span></span></button>' +
-        '<div class="video-card-body"><b>' + esc(t.name) + '</b><small>' + esc(t.duration || '') + ' · ' + esc(t.level || 'Démo') + '</small></div></article>';
+    root.innerHTML = (CONTENT.films || []).map(function (t, i) {
+      return videoCard(t, i, 'la démonstration');
     }).join('');
     observeReveals(root);
   }
   function renderClientSpots() {
     var root = $('#client-spots');
     if (!root) return;
-    var list = CONTENT.spots || [];
-    root.innerHTML = list.map(function (t) {
-      return '<article class="video-card reveal">' +
-        '<button class="thumb" type="button" data-video="' + esc(t.id) + '" aria-label="Voir le spot : ' + esc(t.name) + '">' +
-        '<img src="' + esc(t.poster || '') + '" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"><span>▶</span></span></button>' +
-        '<div class="video-card-body"><b>' + esc(t.name) + '</b><small>' + esc(t.duration || '') + ' · ' + esc(t.level || 'Spot publicitaire') + '</small></div></article>';
+    root.innerHTML = (CONTENT.spots || []).map(function (t, i) {
+      return videoCard(t, i, 'le spot');
     }).join('');
     observeReveals(root);
   }
@@ -372,11 +382,8 @@
     var root = $('#academy-videos');
     if (!root) return;
     var list = ((CONTENT.academy || {}).offerings || []).filter(function (t) { return t.video; });
-    root.innerHTML = list.map(function (t) {
-      return '<article class="video-card reveal">' +
-        '<button class="thumb" type="button" data-video="' + esc(t.id) + '" aria-label="Voir la vidéo : ' + esc(t.name) + '">' +
-        '<img src="' + esc(t.poster || '') + '" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"><span>▶</span></span></button>' +
-        '<div class="video-card-body"><b>' + esc(t.name) + '</b><small>' + esc(t.duration) + ' · ' + esc(t.level) + '</small></div></article>';
+    root.innerHTML = list.map(function (t, i) {
+      return videoCard(t, i, 'la formation en vidéo');
     }).join('');
     observeReveals(root);
   }
@@ -469,12 +476,40 @@
     }
     return null;
   }
-  function openVideo(id) {
+  function videoSequence(origin) {
+    var scope = origin && origin.closest
+      ? (origin.closest('.video-grid') || origin.closest('section') || document)
+      : document;
+    return $$('[data-video]', scope).map(function (el) { return el.dataset.video; })
+      .filter(function (id, i, arr) { return !!id && arr.indexOf(id) === i; });
+  }
+  function updateVideoNav() {
+    var count = $('#video-modal-count');
+    if (count) count.textContent = videoSeq.length > 1 ? (videoIndex + 1) + ' / ' + videoSeq.length : '';
+    var prev = $('#video-modal-prev'), next = $('#video-modal-next');
+    if (prev) prev.hidden = videoSeq.length < 2;
+    if (next) next.hidden = videoSeq.length < 2;
+  }
+  function showVideo(step) {
+    if (videoSeq.length < 2) return;
+    videoIndex = (videoIndex + step + videoSeq.length) % videoSeq.length;
+    openVideo(videoSeq[videoIndex], videoOrigin);
+  }
+  function openVideo(id, origin) {
     var box = $('#video-modal'), player = $('#video-modal-player'), title = $('#video-modal-title');
     if (!box || !player) return;
     var v = videoItem(id);
     if (!v || !v.video) { toast('Vidéo bientôt disponible.', true); return; }
+    videoOrigin = origin || null;
+    videoSeq = videoSequence(videoOrigin);
+    var at = videoSeq.indexOf(id);
+    videoIndex = at < 0 ? 0 : at;
+    updateVideoNav();
     if (title) title.textContent = v.name || 'Touch Unique Studio';
+    var meta = $('#video-modal-meta');
+    if (meta) meta.textContent = (v.duration ? v.duration + ' · ' : '') + (v.level || 'Film motion design');
+    var short = $('#video-modal-short');
+    if (short) short.textContent = v.short || 'Film motion design · voix off · effets sonores';
     player.poster = v.poster || '';
     player.src = v.video;
     box.hidden = false;
@@ -495,6 +530,50 @@
     if ($('#modal-root') && $('#modal-root').hidden && $('#lightbox') && $('#lightbox').hidden) {
       document.body.classList.remove('no-scroll');
     }
+  }
+
+  /* Aperçus silencieux au survol : légers, annulés si mouvement réduit. */
+  function stopPreview(thumb) {
+    var v = thumb.querySelector('video.vc-preview');
+    if (v) { try { v.pause(); } catch (e) { } v.remove(); }
+    thumb.classList.remove('previewing');
+  }
+  function startPreview(thumb) {
+    if (reduceMotion() || !thumb.dataset.preview) return;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    if (thumb.querySelector('video.vc-preview')) return;
+    var v = document.createElement('video');
+    v.className = 'vc-preview';
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('aria-hidden', 'true');
+    v.src = thumb.dataset.preview;
+    thumb.insertBefore(v, thumb.querySelector('.vc-play') || null);
+    thumb.classList.add('previewing');
+    try { var p = v.play(); if (p && p.catch) p.catch(function () { stopPreview(thumb); }); }
+    catch (e) { stopPreview(thumb); }
+  }
+  function bindVideoPreviews() {
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType !== 'mouse' || !e.target.closest) return;
+      var thumb = e.target.closest('.video-card .thumb[data-preview]');
+      if (thumb) startPreview(thumb);
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (!e.target.closest) return;
+      var thumb = e.target.closest('.video-card .thumb[data-preview]');
+      if (thumb && !thumb.contains(e.relatedTarget)) stopPreview(thumb);
+    });
+    window.addEventListener('blur', function () {
+      $$('.video-card .thumb.previewing').forEach(function (thumb) { stopPreview(thumb); });
+    });
+  }
+  function initHeroVideo() {
+    var v = $('.hero-video[data-src]');
+    if (!v) return;
+    if (reduceMotion()) { v.remove(); return; }
+    v.src = v.dataset.src;
+    try { var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); }); }
+    catch (e) { v.remove(); }
   }
 
   /* ---------- Motion ---------- */
@@ -666,6 +745,7 @@
   function trapFocus(e) {
     if (e.key !== 'Tab') return;
     var candidates = [
+      [$('#video-modal'), $('#video-modal') && !$('#video-modal').hidden],
       [$('#modal-root'), !$('#modal-root').hidden],
       [$('#cart-drawer'), $('#cart-drawer').classList.contains('open')],
       [$('#site-ai-panel'), $('#site-ai-panel').classList.contains('open')],
@@ -737,10 +817,20 @@
     on('#lightbox-close', 'click', closeLightbox);
     on('#lightbox', 'click', function (e) { if (e.target === e.currentTarget) closeLightbox(); });
     if ($('#video-modal-close')) $('#video-modal-close').addEventListener('click', closeVideo);
+    on('#video-modal-prev', 'click', function () { showVideo(-1); });
+    on('#video-modal-next', 'click', function () { showVideo(1); });
+    on('#video-modal-full', 'click', function () {
+      var p = $('#video-modal-player');
+      if (!p) return;
+      try {
+        if (p.requestFullscreen) p.requestFullscreen();
+        else if (p.webkitEnterFullscreen) p.webkitEnterFullscreen();
+      } catch (e) { }
+    });
     if ($('#video-modal')) $('#video-modal').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeVideo(); });
     document.addEventListener('click', function (e) {
       var v = e.target.closest('[data-video]');
-      if (v) { e.preventDefault(); openVideo(v.dataset.video); }
+      if (v) { e.preventDefault(); openVideo(v.dataset.video, v); }
     });
     on('#faq-list', 'click', function (e) {
       var q = e.target.closest('.faq-q'); if (!q) return;
@@ -765,6 +855,10 @@
     }, { passive: true });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Tab') { trapFocus(e); return; }
+      var vb = $('#video-modal');
+      if (vb && !vb.hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault(); showVideo(e.key === 'ArrowRight' ? 1 : -1); return;
+      }
       if (e.key !== 'Escape') return;
       closeModal(); closeLightbox(); closeVideo(); closeCart(); setMobileNav(false);
     });
@@ -789,6 +883,8 @@
     // Le rendu local est immédiat : les synchronisations réseau arrivent ensuite.
     renderAll();
     bindEvents();
+    bindVideoPreviews();
+    initHeroVideo();
     observeReveals(document);
     observeCards(document);
     initScroll();
