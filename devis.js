@@ -401,7 +401,7 @@
       pushLead(d);
       var target = /^https:\/\/wa\.me\//i.test(WA) ? WA : 'https://wa.me/22655041530';
       window.open(target + '?text=' + encodeURIComponent(message(d)), '_blank', 'noopener,noreferrer');
-      toast('Votre demande est prête dans WhatsApp.');
+      toast('Demande préparée dans WhatsApp — envoyez le message pour finaliser.');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

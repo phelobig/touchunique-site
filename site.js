@@ -196,9 +196,11 @@
     var code = ref();
     var message = 'Bonjour Touch Unique, je souhaite commander :\n\n' +
       items.map(function (x) { return '• ' + x.qty + ' × ' + x.name + ' — ' + money(x.lineTotal); }).join('\n') +
-      '\n\nTotal estimé : ' + money(cartTotal()) +
+      '\n\nTotal indicatif : ' + money(cartTotal()) +
       '\nNom : ' + name.trim() + '\nTéléphone : ' + phone.trim() +
-      '\nRéférence : ' + code + '\n\nMerci de me confirmer les détails et le délai.';
+      '\nRéférence : ' + code +
+      '\nAucun paiement en ligne : prix et délai confirmés par écrit avant production.' +
+      '\n\nMerci de me confirmer les détails et le délai.';
     pushLead({
       id: 'TL-' + Date.now() + '-' + rand(4), ref: code, at: new Date().toISOString(),
       source: 'Site web Touch Unique', type: 'Commande du site', seen: false,
@@ -208,7 +210,7 @@
     openWa(message);
     saveCart([]);
     closeCart();
-    toast('Commande transmise à l’application et prête dans WhatsApp');
+    toast('Demande préparée dans WhatsApp — envoyez le message pour finaliser.');
   }
 
   /* ---------- Rendu des sections ---------- */
@@ -253,20 +255,8 @@
     else list.sort(function (a, b) { return Number(!!b.popular) - Number(!!a.popular) || a.price - b.price; });
     return list;
   }
-  function renderOffers() {
-    var root = $('#offer-grid');
-    var empty = $('#offer-empty');
+  function renderOfferCards(root, list, grouped) {
     if (!root) return;
-    var list = filteredOffers();
-    if (empty) empty.hidden = list.length > 0;
-    var grouped = state.category === 'all' && !state.query;
-    if (grouped) {
-      var order = (DATA.categories || []).map(function (c) { return c.id; });
-      list.sort(function (a, b) {
-        var x = order.indexOf(a.category), y = order.indexOf(b.category);
-        return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
-      });
-    }
     var lastCat = '';
     root.innerHTML = list.map(function (p, i) {
       var badgeClass = /premium|conversion|automat/i.test(p.badge || '') ? 'red' : (/acad|nouveau|récurrent/i.test(p.badge || '') ? 'blue' : '');
@@ -293,6 +283,24 @@
         '</div></article>';
     }).join('');
     observeReveals(root);
+  }
+  function renderOffers() {
+    var popular = (DATA.products || []).slice().sort(function (a, b) {
+      return (b.popular ? 1 : 0) - (a.popular ? 1 : 0);
+    }).slice(0, 3);
+    renderOfferCards($('#offer-grid-popular'), popular, false);
+    var empty = $('#offer-empty');
+    var list = filteredOffers();
+    if (empty) empty.hidden = list.length > 0;
+    var grouped = state.category === 'all' && !state.query;
+    if (grouped) {
+      var order = (DATA.categories || []).map(function (c) { return c.id; });
+      list.sort(function (a, b) {
+        var x = order.indexOf(a.category), y = order.indexOf(b.category);
+        return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+      });
+    }
+    renderOfferCards($('#offer-grid'), list, grouped);
   }
   function renderPortfolioFilters() {
     var root = $('#portfolio-filters');
@@ -399,8 +407,9 @@
     var root = $('#faq-list');
     if (!root) return;
     root.innerHTML = (CONTENT.faq || []).map(function (f) {
+      var wa = 'https://wa.me/22655041530?text=' + encodeURIComponent('Bonjour Touch Unique, j’ai une question : ' + f.q);
       return '<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">' + esc(f.q) + '<span aria-hidden="true">+</span></button>' +
-        '<div class="faq-a"><p>' + esc(f.a) + '</p></div></div>';
+        '<div class="faq-a"><p>' + esc(f.a) + '</p><a href="' + wa + '" target="_blank" rel="noopener">Poser cette question sur WhatsApp →</a></div></div>';
     }).join('');
   }
 
@@ -510,6 +519,8 @@
     if (meta) meta.textContent = (v.duration ? v.duration + ' · ' : '') + (v.level || 'Film motion design');
     var short = $('#video-modal-short');
     if (short) short.textContent = v.short || 'Film motion design · voix off · effets sonores';
+    var wa = $('#video-modal-wa');
+    if (wa) wa.href = 'https://wa.me/22655041530?text=' + encodeURIComponent('Bonjour Touch Unique, je veux commander une vidéo comme « ' + (v.name || 'notre projet') + ' ».');
     player.poster = v.poster || '';
     player.src = v.video;
     box.hidden = false;

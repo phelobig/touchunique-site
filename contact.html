@@ -12,7 +12,7 @@
   <meta property="og:image" content="portrait.jpg">
   <title>Contact & devis — Touch Unique Studio</title>
   <link rel="icon" href="ic_launcher_192.png">
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@
         <button class="icon-btn cart-btn" id="cart-open" aria-label="Ouvrir le panier">
           <span aria-hidden="true">🛒</span><span class="cart-count" id="cart-count">0</span>
         </button>
-        <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20lancer%20un%20projet." target="_blank" rel="noopener">Lancer un projet</a>
+        <a class="btn btn-primary btn-sm header-cta" href="contact.html#devis">Demander mon devis</a>
         <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
         </button>
@@ -73,10 +73,10 @@
     <section class="section section-tight page-hero" id="accueil">
       <div class="wrap">
         <div class="eyebrow reveal">Parlons de votre projet</div>
-        <h1 class="reveal">Une idée en tête ? <em>Transformons-la.</em></h1>
+        <h1 class="reveal">Parlons de votre projet. <em>Sans engagement.</em></h1>
         <p class="lead reveal">Décrivez votre besoin en une minute : vous recevez une réponse claire, une offre adaptée et un premier plan d’action.</p>
         <div class="hero-cta reveal">
-          <a class="btn btn-primary" href="contact.html#devis">Générer mon devis →</a>
+          <a class="btn btn-primary" href="contact.html#devis">Envoyer ma demande →</a>
           <a class="btn btn-ghost" href="index.html">← Retour au studio</a>
         </div>
       </div>
@@ -88,15 +88,15 @@
         <div class="devis-intro reveal">
           <div class="eyebrow">Devis gratuit · en 2 minutes</div>
           <h2>Votre projet, <em>chiffré clairement.</em></h2>
-          <p class="lead">Décrivez votre besoin, choisissez vos prestations et téléchargez aussitôt un devis et une facture proforma en PDF. Aucun paiement en ligne : les montants sont indicatifs et validés avec vous ensuite.</p>
+          <p class="lead">Décrivez votre besoin, choisissez vos prestations et préparez un devis et une facture proforma indicatifs en PDF. Aucun paiement en ligne : les montants sont confirmés par écrit avec vous ensuite.</p>
           <ul class="contact-points">
             <li><span>✓</span> Prix réels du catalogue, sans estimation cachée</li>
-            <li><span>✓</span> Deux PDF téléchargeables immédiatement</li>
+            <li><span>✓</span> Deux PDF préparés localement, sans paiement</li>
             <li><span>✓</span> Demande transmise à l’application et sur WhatsApp</li>
           </ul>
           <div class="devis-note">
             <b>Comment ça marche ?</b>
-            <p>Remplissez le formulaire, cochez les prestations souhaitées, puis cliquez sur « Télécharger le devis ». Le document est généré dans votre navigateur : rien n’est envoyé à un tiers, aucun compte n’est nécessaire.</p>
+            <p>Remplissez le formulaire, cochez les prestations souhaitées, puis cliquez sur « Télécharger le devis ». Les PDF sont générés dans votre navigateur : ils restent indicatifs et rien n’est envoyé à un tiers.</p>
           </div>
           <a class="btn btn-ghost" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20j%27ai%20besoin%20d%27aide%20pour%20mon%20devis." target="_blank" rel="noopener">Une question ? Écrivez-nous →</a>
           <p class="contact-phone">+226 55 04 15 30 · Burkina Faso</p>
@@ -171,7 +171,7 @@
           <div class="devis-actions">
             <button class="btn btn-primary" type="button" id="devis-pdf">Télécharger le devis (PDF) ↓</button>
             <button class="btn btn-ghost" type="button" id="proforma-pdf">Facture proforma (PDF) ↓</button>
-            <button class="btn btn-ghost" type="button" id="devis-whatsapp">Recevoir sur WhatsApp →</button>
+            <button class="btn btn-ghost" type="button" id="devis-whatsapp">Envoyer ma demande sur WhatsApp</button>
           </div>
           <p class="form-hint">PDF générés localement · aucun paiement en ligne · montants confirmés par écrit avant toute transaction.</p>
         </div>
@@ -217,7 +217,7 @@
           <label>Pièce jointe (facultative) <input name="attachment" type="file" accept="image/*,application/pdf,.doc,.docx,.txt"></label>
           <p class="form-hint">Image, PDF ou document — 8 Mo maximum. Le fichier est transmis directement à l’application.</p>
           <div class="form-foot">
-            <span>En envoyant, votre demande est aussi enregistrée dans l’application Touch Unique.</span>
+            <span>Vos coordonnées servent uniquement à préparer votre demande dans ce navigateur et sur WhatsApp. Aucun paiement n’est demandé sur le site.</span>
             <button class="btn btn-primary" type="submit">Envoyer mon projet →</button>
           </div>
         </form>
@@ -231,7 +231,7 @@
           <div class="eyebrow">Questions utiles</div>
           <h2>Avant de <em>commencer.</em></h2>
           <p class="lead">Vous hésitez encore ? Une session de stratégie de 10 minutes suffit souvent à clarifier tout ça.</p>
-          <a class="btn btn-ghost" href="contact.html">Poser ma question →</a>
+          <a class="btn btn-ghost" href="contact.html#devis">Demander mon devis →</a>
         </div>
         <div class="faq-list" id="faq-list"></div>
       </div>
@@ -277,8 +277,8 @@
         <label>Votre nom <input id="cart-name" autocomplete="name" placeholder="Nom et prénom"></label>
         <label>Téléphone WhatsApp <input id="cart-phone" inputmode="tel" autocomplete="tel" placeholder="+226 00 00 00 00"></label>
       </div>
-      <button class="btn btn-primary btn-block" id="cart-checkout">Envoyer ma commande →</button>
-      <p class="cart-note">La commande est transmise à l’application et préparée dans WhatsApp. Aucun paiement n’est demandé ici.</p>
+      <button class="btn btn-primary btn-block" id="cart-checkout">Envoyer ma demande sur WhatsApp</button>
+      <p class="cart-note">Votre demande est préparée dans WhatsApp. Aucun paiement n’est demandé ici : le prix et le délai sont confirmés par écrit avant production.</p>
     </div>
   </aside>
   <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
@@ -307,7 +307,7 @@
       <video id="video-modal-player" controls playsinline preload="metadata"></video>
       <div class="video-modal-foot">
         <span id="video-modal-short">Film motion design · voix off · effets sonores</span>
-        <a href="https://wa.me/22655041530" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+        <a id="video-modal-wa" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20commander%20une%20vid%C3%A9o." target="_blank" rel="noopener">Commander sur WhatsApp</a>
       </div>
     </div>
   </div>
@@ -363,23 +363,23 @@
     </form>
   </aside>
 
-  <a class="mobile-cta" href="contact.html">Parlons projet →</a>
+  <a class="mobile-cta" href="contact.html#devis">Demander mon devis →</a>
 
-  <script src="sync.js?v=33"></script>
-  <script src="data.js?v=33"></script>
-  <script src="tus-secure.js?v=33"></script>
-  <script src="tus-cloud.js?v=33"></script>
-  <script src="tus-catalog.js?v=33"></script>
-  <script src="site.js?v=33"></script>
-  <script src="devis.js?v=33"></script>
-  <script src="coffre.js?v=33"></script>
-  <script src="tus-language.js?v=33"></script>
-  <script src="tus-ai.js?v=33"></script>
-  <script src="tus-accounts.js?v=33"></script>
-  <script src="news.js?v=33"></script>
-  <script src="extras.js?v=33"></script>
-  <script src="tus-messages.js?v=33"></script>
-  <script src="tus-visits.js?v=33"></script>
-  <script src="messages.js?v=33"></script>
+  <script src="sync.js?v=34"></script>
+  <script src="data.js?v=34"></script>
+  <script src="tus-secure.js?v=34"></script>
+  <script src="tus-cloud.js?v=34"></script>
+  <script src="tus-catalog.js?v=34"></script>
+  <script src="site.js?v=34"></script>
+  <script src="devis.js?v=34"></script>
+  <script src="coffre.js?v=34"></script>
+  <script src="tus-language.js?v=34"></script>
+  <script src="tus-ai.js?v=34"></script>
+  <script src="tus-accounts.js?v=34"></script>
+  <script src="news.js?v=34"></script>
+  <script src="extras.js?v=34"></script>
+  <script src="tus-messages.js?v=34"></script>
+  <script src="tus-visits.js?v=34"></script>
+  <script src="messages.js?v=34"></script>
 </body>
 </html>

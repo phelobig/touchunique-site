@@ -12,7 +12,7 @@
   <meta property="og:image" content="portrait.jpg">
   <title>Touch Unique Studio — Studio créatif, vidéo & design</title>
   <link rel="icon" href="ic_launcher_192.png">
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@
         <button class="icon-btn cart-btn" id="cart-open" aria-label="Ouvrir le panier">
           <span aria-hidden="true">🛒</span><span class="cart-count" id="cart-count">0</span>
         </button>
-        <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20lancer%20un%20projet." target="_blank" rel="noopener">Lancer un projet</a>
+        <a class="btn btn-primary btn-sm header-cta" href="#devis">Demander mon devis</a>
         <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
         </button>
@@ -79,13 +79,13 @@
           <p class="hero-accent reveal">Elle mérite un système qui capte, convainc et vend.</p>
           <p class="hero-sub reveal">Identité, vidéo, réseaux sociaux et boutique automatisée. Une seule direction, du premier regard jusqu’au client qui passe à l’action.</p>
           <div class="hero-cta reveal">
-            <a class="btn btn-primary" href="contact.html">Lancer mon projet <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#devis">Demander mon devis gratuit <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="#offres">Voir les offres</a>
             <button class="btn btn-ghost" type="button" data-video="brand-film"><span aria-hidden="true">▶</span> Le studio en vidéo</button>
             <button class="btn btn-ghost" type="button" data-video="gestion-promo"><span aria-hidden="true">▶</span> Démo Gestion</button>
           </div>
           <ul class="trust-row reveal" aria-label="Engagements">
-            <li>Devis gratuit</li><li>Réponse sous 24 h</li><li>Paiement simple</li><li>Français</li>
+            <li>Devis gratuit</li><li>Réponse sous 24 h</li><li>Aucun paiement en ligne</li><li>Français</li>
           </ul>
           <div class="proof-grid reveal" id="proof-grid" aria-label="Chiffres clés"></div>
         </div>
@@ -121,6 +121,11 @@
             <img src="couverture-touch-unique.webp" alt="Couverture Touch Unique : académie, création de vidéos et montage, intelligence artificielle, infographie et design graphique, gestion de réseaux sociaux, motion design et formations. Contact : +226 55 04 15 30." width="1672" height="941" loading="lazy">
           </picture>
         </figure>
+        <div class="cover-cta reveal">
+          <p><b>Studio, Académie, IA :</b> une seule équipe pour transformer votre idée en contenu qui vend.</p>
+          <a class="btn btn-primary" href="#devis">Demander mon devis gratuit →</a>
+          <a class="btn btn-ghost" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20parler%20de%20mon%20projet." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        </div>
       </div>
     </section>
 
@@ -150,7 +155,7 @@
         </div>
         <div class="video-grid" id="client-spots" aria-live="polite"></div>
         <div class="spots-cta reveal">
-          <a class="btn btn-primary" href="https://wa.me/22655041530">Commander mon spot publicitaire</a>
+          <a class="btn btn-primary" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20commander%20un%20spot%20publicitaire." target="_blank" rel="noopener">Commander mon spot publicitaire</a>
         </div>
       </div>
     </section>
@@ -197,8 +202,13 @@
           </label>
         </div>
 
-        <div class="offer-grid" id="offer-grid" aria-live="polite"></div>
-        <div class="empty-state" id="offer-empty" hidden>Aucune offre ne correspond. Essayez un autre mot ou catégorie.</div>
+        <div class="offer-grid offer-grid-popular" id="offer-grid-popular" aria-live="polite"></div>
+        <p class="form-hint offer-hint">3 prestations les plus demandées. Ouvrez le catalogue pour comparer les 28 offres et leurs livrables.</p>
+        <details class="offer-more" id="offer-more">
+          <summary>Voir les 28 offres du catalogue</summary>
+          <div class="offer-grid" id="offer-grid" aria-live="polite"></div>
+          <div class="empty-state" id="offer-empty" hidden>Aucune offre ne correspond. Essayez un autre mot ou catégorie.</div>
+        </details>
       </div>
     </section>
 
@@ -271,8 +281,8 @@
         <label>Votre nom <input id="cart-name" autocomplete="name" placeholder="Nom et prénom"></label>
         <label>Téléphone WhatsApp <input id="cart-phone" inputmode="tel" autocomplete="tel" placeholder="+226 00 00 00 00"></label>
       </div>
-      <button class="btn btn-primary btn-block" id="cart-checkout">Envoyer ma commande →</button>
-      <p class="cart-note">La commande est transmise à l’application et préparée dans WhatsApp. Aucun paiement n’est demandé ici.</p>
+      <button class="btn btn-primary btn-block" id="cart-checkout">Envoyer ma demande sur WhatsApp</button>
+      <p class="cart-note">Votre demande est préparée dans WhatsApp. Aucun paiement n’est demandé ici : le prix et le délai sont confirmés par écrit avant production.</p>
     </div>
   </aside>
   <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
@@ -301,7 +311,7 @@
       <video id="video-modal-player" controls playsinline preload="metadata"></video>
       <div class="video-modal-foot">
         <span id="video-modal-short">Film motion design · voix off · effets sonores</span>
-        <a href="https://wa.me/22655041530" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+        <a id="video-modal-wa" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique%2C%20je%20veux%20commander%20une%20vid%C3%A9o." target="_blank" rel="noopener">Commander sur WhatsApp</a>
       </div>
     </div>
   </div>
@@ -357,23 +367,23 @@
     </form>
   </aside>
 
-  <a class="mobile-cta" href="contact.html">Parlons projet →</a>
+  <a class="mobile-cta" href="#devis">Demander mon devis →</a>
 
-  <script src="sync.js?v=33"></script>
-  <script src="data.js?v=33"></script>
-  <script src="tus-secure.js?v=33"></script>
-  <script src="tus-cloud.js?v=33"></script>
-  <script src="tus-catalog.js?v=33"></script>
-  <script src="site.js?v=33"></script>
-  <script src="devis.js?v=33"></script>
-  <script src="coffre.js?v=33"></script>
-  <script src="tus-language.js?v=33"></script>
-  <script src="tus-ai.js?v=33"></script>
-  <script src="tus-accounts.js?v=33"></script>
-  <script src="news.js?v=33"></script>
-  <script src="extras.js?v=33"></script>
-  <script src="tus-messages.js?v=33"></script>
-  <script src="tus-visits.js?v=33"></script>
-  <script src="messages.js?v=33"></script>
+  <script src="sync.js?v=34"></script>
+  <script src="data.js?v=34"></script>
+  <script src="tus-secure.js?v=34"></script>
+  <script src="tus-cloud.js?v=34"></script>
+  <script src="tus-catalog.js?v=34"></script>
+  <script src="site.js?v=34"></script>
+  <script src="devis.js?v=34"></script>
+  <script src="coffre.js?v=34"></script>
+  <script src="tus-language.js?v=34"></script>
+  <script src="tus-ai.js?v=34"></script>
+  <script src="tus-accounts.js?v=34"></script>
+  <script src="news.js?v=34"></script>
+  <script src="extras.js?v=34"></script>
+  <script src="tus-messages.js?v=34"></script>
+  <script src="tus-visits.js?v=34"></script>
+  <script src="messages.js?v=34"></script>
 </body>
 </html>
